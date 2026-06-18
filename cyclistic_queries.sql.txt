@@ -1,0 +1,57 @@
+/*
+Cyclistic Bike Share Analysis (2021)
+
+Author: Shrey Salia
+Tools: PostgreSQL, SQL, Tableau Public
+
+Purpose:
+Analyze behavioral differences between casual riders and annual members
+to identify opportunities for membership conversion.
+*/
+
+/* Total Rides by Rider Type */
+
+SELECT
+member_casual,
+COUNT(*) AS rides
+FROM trips_cleaned
+GROUP BY member_casual;
+
+/* Average Ride Duration by Rider Type */
+
+SELECT
+member_casual,
+AVG(ride_length) AS avg_ride_length
+FROM trips_cleaned
+GROUP BY member_casual;
+
+/* Rides by Day of Week */
+
+SELECT
+day_of_week,
+member_casual,
+COUNT(*) AS rides
+FROM trips_cleaned
+GROUP BY day_of_week, member_casual
+ORDER BY day_of_week;
+
+/* Monthly Usage Trends */
+
+SELECT
+month,
+month_num,
+member_casual,
+COUNT(*) AS rides
+FROM trips_cleaned
+GROUP BY month, month_num, member_casual
+ORDER BY month_num;
+
+/* Bike Type Preference */
+
+SELECT
+rideable_type,
+member_casual,
+COUNT(*) AS rides
+FROM trips_cleaned
+GROUP BY rideable_type, member_casual
+ORDER BY rideable_type;
